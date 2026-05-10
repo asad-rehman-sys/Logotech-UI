@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <title>LogoTech | Futuristic E-Commerce</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scrollbar-width: thin;
+            scrollbar-color: #00bab1 #222;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            overflow-x: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            transition: background 0.6s ease, color 0.4s ease;
+            background-color: #fff;
+            color: #333;
+        }
+
+        /* ================= NAVBAR ================= */
+        .navigation {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navigation h1 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .navigation nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .navigation nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .navigation nav ul li a:hover {
+            color: #00bab1;
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero-image {
+            background: url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=80");
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            width: 100%;
+            position: relative;
+        }
+
+        .hero-image::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-wrapper h1 {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .post_code {
+            width: 80%;
+            max-width: 500px;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 30px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .form_code button {
+            margin-top: 20px;
+            width: 200px;
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            background: #00bab1;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .form_code button:hover {
+            background: #008a83;
+            transform: scale(1.05);
+        }
+
+        /* ================= PRODUCTS ================= */
+        .product {
+            width: 90%;
+            margin: 80px auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .product__list__item {
+            width: 320px;
+            background: rgba(31, 31, 31, 0.95);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .img-responsive {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .product__list__item button {
+            background: #64b5f6;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        /* ================= SECTIONS ================= */
+        .about-section { padding: 100px 10%; background: #f4f4f4; color: #333; text-align: center; }
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-top: 50px; }
+        .about-card { padding: 40px; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .about-card i { font-size: 3rem; color: #00bab1; margin-bottom: 20px; }
+
+        .contact-section { padding: 100px 10%; background: #fff; display: flex; flex-wrap: wrap; gap: 60px; justify-content: center; }
+        .contact-form { display: flex; flex-direction: column; gap: 20px; flex: 1; min-width: 320px; }
+        .contact-form input, .contact-form textarea { padding: 15px; border: 1px solid #ddd; border-radius: 10px; }
+        .contact-form button { padding: 15px; background: #222; color: white; border: none; border-radius: 10px; cursor: pointer; }
+
+        .theme-area { background: #1a1a1a; padding: 60px 20px; text-align: center; color: white; }
+        #weatherSelect { padding: 12px; border-radius: 10px; width: 250px; margin-top: 20px; }
+
+        .main-footer { background: #000; color: #888; padding: 80px 10% 30px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 50px; }
+        .footer-section h3 { color: white; margin-bottom: 20px; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 12px; }
+        .footer-bottom { text-align: center; border-top: 1px solid #222; padding-top: 30px; margin-top: 30px; }
+
+        @media (max-width: 768px) {
+            .hero-wrapper h1 { font-size: 1.8rem; }
+            .navigation { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navigation">
+        <h1><i class="fa-brands fa-shopware"></i> LogoTech</h1>
+        <nav>
+            <ul>
+                <!-- Use index.html for Home to ensure it reloads the page -->
+                <li><a href="index.html">Home</a></li>
+                <!-- Use products.html to go to your second file -->
+                <li><a href="products.html">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-image">
+        <div class="hero-wrapper">
+            <h1>Experience the Future of Technology Today</h1>
+            <form class="form_code">
+                <input class="post_code" type="text" placeholder="Search (Try 'Neural' or 'Sonic')..." />
+                <button type="submit">Search Now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PRODUCTS GRID (HOME) -->
+    <section id="products-grid" class="product">
+        <div class="product__list__item">
+            <img class="img-responsive" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800" alt="Phone" />
+            <button>Order Now</button>
+            <h2 class="product_heading">Neural Phone</h2>
+            <p>Direct brain-link interface with a crystal clear holographic display.</p>
+        </div>
+        <div class="product__list__item">
+            <img class="img-responsive" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800" alt="Headphones" />
+            <button>Order Now</button>
+            <h2 class="product_heading">Sonic Waves</h2>
+            <p>Active silence technology with 500-hour battery life.</p>
+        </div>
+        <div class="product__list__item">
+            <img class="img-responsive" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800" alt="Watch" />
+            <button>Order Now</button>
+            <h2 class="product_heading">Quantum Watch</h2>
+            <p>A timepiece that tracks health across multiple dimensions.</p>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section">
+        <h2>Built for the 22nd Century</h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Instant Sync</h3>
+                <p>All your devices connected via quantum entanglement.</p>
+            </div>
+            <div class="about-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Ironclad Security</h3>
+                <p>Biometric encryption that updates every millisecond.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+        <div class="contact-form">
+            <h2>Contact Us</h2>
+            <input type="text" placeholder="Full Name" required />
+            <input type="email" placeholder="Email Address" required />
+            <textarea rows="6" placeholder="How can we help?"></textarea>
+            <button type="submit">Submit Message</button>
+        </div>
+    </section>
+
+    <!-- THEME SWITCHER -->
+    <section class="theme-area">
+        <h2>Customize Your Experience</h2>
+        <select id="weatherSelect">
+            <option value="">-- Choose Visual Theme --</option>
+            <option value="summer">Summer Bright</option>
+            <option value="autumn">Autumn Gold</option>
+            <option value="winter">Winter Frost</option>
+            <option value="spring">Spring Blossom</option>
+        </select>
+        <p id="weatherText" style="margin-top: 20px;"></p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>LogoTech</h3>
+                <p>Leading the way in tech innovation.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="products.html" style="color: inherit; text-decoration: none;">Full Catalog</a></li>
+                    <li>Privacy Policy</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 LogoTech Industries.
+        </div>
+    </footer>
+
+    <script>
+        // FIXED SEARCH FUNCTION
+        const searchForm = document.querySelector(".form_code");
+        const postInput = document.querySelector(".post_code");
+        const productCards = document.querySelectorAll(".product__list__item");
+
+        searchForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const term = postInput.value.toLowerCase().trim();
+            
+            productCards.forEach(card => {
+                // Search inside the h2 of each card
+                const title = card.querySelector("h2").textContent.toLowerCase();
+                if (title.includes(term)) {
+                    card.style.display = "block";
+                    card.style.borderColor = "#00bab1";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+
+        // THEME SWITCHER
+        const select = document.getElementById("weatherSelect");
+        const para = document.getElementById("weatherText");
+
+        select.addEventListener("change", () => {
+            const choice = select.value;
+            const themes = {
+                summer: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920",
+                autumn: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920",
+                winter: "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=1920",
+                spring: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=1920"
+            };
+
+            if (themes[choice]) {
+                document.body.style.backgroundImage = `url('${themes[choice]}')`;
+                document.body.style.color = "white";
+                para.textContent = "Theme Applied!";
+            } else {
+                document.body.style.backgroundImage = "none";
+                document.body.style.color = "#333";
+                para.textContent = "";
+            }
+        });
+    </script>
+</body>
+</html>

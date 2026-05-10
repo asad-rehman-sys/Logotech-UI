@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products | LogoTech</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        :root { --primary: #00bab1; --dark: #111; --card-bg: #1f1f1f; }
+        body { font-family: sans-serif; background: #0a0a0a; color: white; margin: 0; padding: 0; }
+        
+        .header { padding: 40px; text-align: center; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1920'); background-size: cover; }
+        .back-home { color: var(--primary); text-decoration: none; font-weight: bold; }
+        
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+            padding: 50px 10%; 
+        }
+
+        .item-card { 
+            background: var(--card-bg); 
+            border-radius: 20px; 
+            overflow: hidden; 
+            transition: 0.3s; 
+            border: 1px solid #333;
+        }
+        .item-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .item-card img { width: 100%; height: 250px; object-fit: cover; }
+        .item-info { padding: 20px; }
+        .price { color: var(--primary); font-size: 1.5rem; font-weight: bold; display: block; margin: 10px 0; }
+        .buy-btn { width: 100%; padding: 12px; background: var(--primary); border: none; color: white; border-radius: 10px; cursor: pointer; font-weight: bold; }
+        
+        .filter-bar { text-align: center; padding: 20px; background: #151515; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+        <h1 style="font-size: 3rem; margin-top: 20px;">The Innovation Catalog</h1>
+    </header>
+
+    <div class="filter-bar">
+        <p>Showing 6 Cutting-Edge Tech Solutions</p>
+    </div>
+
+    <section class="product-grid">
+        <!-- Product 1 -->
+        <div class="item-card">
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800" alt="TV">
+            <div class="item-info">
+                <h3>OLED Infinity Screen</h3>
+                <span class="price">$2,499</span>
+                <p>8K Resolution with transparent glass mode when powered off.</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="item-card">
+            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800" alt="Tablet">
+            <div class="item-info">
+                <h3>Nebula Tablet Pro</h3>
+                <span class="price">$899</span>
+                <p>Ultra-thin foldable display with integrated stylus housing.</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="item-card">
+            <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800" alt="Smart Home">
+            <div class="item-info">
+                <h3>Aura Home Hub</h3>
+                <span class="price">$299</span>
+                <p>Centralized AI for controlling lighting, climate, and security.</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="item-card">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800" alt="Drone">
+            <div class="item-info">
+                <h3>Sky-Eye Drone</h3>
+                <span class="price">$1,200</span>
+                <p>40-minute flight time with AI-assisted obstacle avoidance.</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="item-card">
+            <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800" alt="Processor">
+            <div class="item-info">
+                <h3>Quantum Core CPU</h3>
+                <span class="price">$599</span>
+                <p>The fastest processing unit for high-end rendering and gaming.</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="item-card">
+            <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800" alt="Headphones">
+            <div class="item-info">
+                <h3>Zen Audio Max</h3>
+                <span class="price">$349</span>
+                <p>Bone conduction technology with immersive spatial audio.</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 40px; text-align: center; background: #000; color: #555;">
+        &copy; 2026 LogoTech Catalog
+    </footer>
+
+</body>
+</html>
